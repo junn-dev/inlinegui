@@ -16,6 +16,11 @@ aside '.app', ->
 			span '.link.link-page', ->
 				text 'Page'
 
+		span '.right.show-admin.show-site', ->
+			span '.button.button-logout', ->
+				span '.icon.icon-signout', ->
+				text 'Logout'
+
 		span '.right.show-page', ->
 			#span '.status', ->
 			#	'Changes saved at 10:41am'
@@ -40,6 +45,10 @@ aside '.app', ->
 
 			span '.toggle.toggle-preview', ->
 				span '.icon.icon-globe', ->
+
+			span '.button.button-logout', ->
+				span '.icon.icon-signout', ->
+				text 'Logout'
 
 	section '.login.modal.main.show-login', ->
 		img '.button.button-login', alt:'Login', src:'/images/login.png', width:'95px', height:'25px', ->

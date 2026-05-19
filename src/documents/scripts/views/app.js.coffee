@@ -35,6 +35,7 @@ class App extends View
 		'click .menu .toggle': 'clickMenuToggle'
 		'click .menu .button': 'clickMenuButton'
 		'click .button-login': 'clickLogin'
+		'click .button-logout': 'clickLogout'
 		'click .button-add-site': 'clickAddSite'
 		'submit .site-add-form': 'submitSite'
 		'click .site-add-form .button-cancel': 'submitSiteCancel'
@@ -64,8 +65,8 @@ class App extends View
 			loggedInUser: currentUser
 			onlogin: (args...) ->
 				# ignore as we listen to post message
-			onlogout: ->
-				localStorage.setItem('currentUser', '')
+			onlogout: =>
+				@logoutUser()
 		)
 
 		# Login the user if we already have one
@@ -256,6 +257,16 @@ class App extends View
 		# Chain
 		@
 
+	# A user has logged out successfully
+	# so remove the saved user and take them back to the login screen
+	logoutUser: ->
+		localStorage.removeItem('currentUser')
+		@openApp(navigate: false)
+		@setAppMode('login')
+
+		# Chain
+		@
+
 
 
 	# ---------------------------------
@@ -315,6 +326,15 @@ class App extends View
 	clickLogin: (e) =>
 		throw new Error("Offline people can't login")  unless navigator.id?
 		navigator.id.request()
+
+	# Handle logout button
+	# Send the logout request to Persona, then reset local state
+	clickLogout: (e) =>
+		if navigator.id?
+			navigator.id.logout()
+		else
+			@logoutUser()
+		@
 
 	# Handle menu effects
 	clickMenuButton: (e) =>
